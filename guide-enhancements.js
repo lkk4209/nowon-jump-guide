@@ -27,19 +27,19 @@ function showInstall(){
 // Capture prevents the legacy copy-link dialog from replacing the install guide.
 button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showInstall();},true);
 document.addEventListener('click',e=>{
- const trigger=e.target.closest('[data-safety-key="kart"]');if(!trigger)return;
+ const trigger=e.target.closest('[data-safety-key="kart"],[data-safety-key="laser"]');if(!trigger)return;
  e.preventDefault();e.stopImmediatePropagation();
  stopRestore();
- const source={url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
+ const source={key:trigger.dataset.safetyKey,url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
  const list=trigger.closest('.facility-list');if(list)source.strip=list.scrollLeft;
  try{sessionStorage.setItem('jumpSafetyReturn',JSON.stringify(source));}catch{}
- const url=new URL('safety/kart.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');location.assign(url);
+ const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');location.assign(url);
 },true);
 function restore(){
  let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}if(!saved||saved.url!==location.href)return;
  try{const selected=localStorage.getItem('jumpLang');if(selected&&document.getElementById('lang').value!==selected){document.getElementById('lang').value=selected;document.getElementById('lang').dispatchEvent(new Event('change'));}}catch{}
  let attempts=0,stopped=false,timer;stopRestore=()=>{stopped=true;clearTimeout(timer);try{sessionStorage.removeItem('jumpSafetyReturn');}catch{}};
- const apply=()=>{if(stopped)return;const trigger=document.querySelector('[data-safety-key="kart"]');const list=trigger?.closest('.facility-list');if(list)list.scrollLeft=saved.strip;scrollTo({top:saved.y,behavior:'instant'});if(++attempts<16)timer=setTimeout(apply,125);else{trigger?.focus({preventScroll:true});stopRestore();}};apply();
+ const apply=()=>{if(stopped)return;const trigger=document.querySelector('[data-safety-key="'+(saved.key==='laser'?'laser':'kart')+'"]');const list=trigger?.closest('.facility-list');if(list)list.scrollLeft=saved.strip;scrollTo({top:saved.y,behavior:'instant'});if(++attempts<16)timer=setTimeout(apply,125);else{trigger?.focus({preventScroll:true});stopRestore();}};apply();
 }
 for(const name of ['pointerdown','keydown','wheel','touchstart'])addEventListener(name,()=>stopRestore(),{capture:true,passive:true});
 addEventListener('pageshow',restore);
