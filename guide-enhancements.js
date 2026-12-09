@@ -1,0 +1,46 @@
+(()=>{'use strict';
+const installCopy={
+ko:['홈 화면 추가','JUMP를 홈 화면에 추가하세요','아이폰: Safari에서 공유 버튼 → ‘홈 화면에 추가’ → ‘추가’를 선택하세요. 공유 메뉴에 없으면 ‘더 보기’에서 찾아보세요.','안드로이드: Chrome 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요.','카카오톡 등 앱 안에서 열었다면 먼저 Safari 또는 Chrome으로 열어 주세요.','설치하기','이미 홈 화면 앱으로 실행 중입니다.','사이트 주소 복사','닫기'],
+en:['Add to home','Add JUMP to your home screen','iPhone: In Safari, tap Share → Add to Home Screen → Add. If needed, find it under More.','Android: Open the Chrome menu (⋮) → Install app or Add to Home screen.','If you opened this inside a messaging app, open it in Safari or Chrome first.','Install app','You are already using the home-screen app.','Copy link','Close'],
+ja:['ホームに追加','JUMPをホーム画面に追加','iPhone：Safariの共有 →「ホーム画面に追加」→「追加」。見つからない場合は「その他」を確認してください。','Android：Chromeのメニュー（⋮）→「アプリをインストール」または「ホーム画面に追加」。','メッセージアプリ内で開いた場合は、先にSafariまたはChromeで開いてください。','インストール','ホーム画面アプリとして起動しています。','URLコピー','閉じる'],
+zh:['添加到主屏幕','将JUMP添加到主屏幕','iPhone：在Safari中点共享 → 添加到主屏幕 → 添加。找不到时请查看“更多”。','安卓：Chrome菜单（⋮）→ 安装应用或添加到主屏幕。','如果在聊天应用内打开，请先用Safari或Chrome打开。','安装应用','当前已在主屏幕应用中运行。','复制链接','关闭'],
+'zh-Hant':['加入主畫面','將JUMP加入主畫面','iPhone：在Safari中點分享 → 加入主畫面 → 新增。找不到時請查看「更多」。','Android：Chrome選單（⋮）→ 安裝應用程式或加入主畫面。','若在聊天應用程式內開啟，請先以Safari或Chrome開啟。','安裝應用程式','目前已在主畫面應用程式中執行。','複製連結','關閉'],
+vi:['Thêm vào màn hình','Thêm JUMP vào màn hình chính','iPhone: Trong Safari, chọn Chia sẻ → Thêm vào MH chính → Thêm. Nếu chưa thấy, tìm trong mục Thêm.','Android: Menu Chrome (⋮) → Cài đặt ứng dụng hoặc Thêm vào màn hình chính.','Nếu mở trong ứng dụng nhắn tin, hãy mở bằng Safari hoặc Chrome trước.','Cài đặt','Bạn đang dùng ứng dụng từ màn hình chính.','Sao chép liên kết','Đóng'],
+th:['เพิ่มหน้าจอหลัก','เพิ่ม JUMP ลงในหน้าจอหลัก','iPhone: ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม หากไม่พบให้ดูที่เพิ่มเติม','Android: เมนู Chrome (⋮) → ติดตั้งแอป หรือ เพิ่มลงในหน้าจอหลัก','หากเปิดในแอปแชต ให้เปิดด้วย Safari หรือ Chrome ก่อน','ติดตั้งแอป','กำลังใช้งานแอปจากหน้าจอหลักอยู่แล้ว','คัดลอกลิงก์','ปิด'],
+id:['Tambah ke beranda','Tambahkan JUMP ke layar utama','iPhone: Di Safari, ketuk Bagikan → Tambahkan ke Layar Utama → Tambah. Jika belum ada, cari di Lainnya.','Android: Menu Chrome (⋮) → Instal aplikasi atau Tambahkan ke layar utama.','Jika dibuka dalam aplikasi chat, buka dengan Safari atau Chrome terlebih dahulu.','Instal aplikasi','Anda sudah memakai aplikasi dari layar utama.','Salin tautan','Tutup'],
+mn:['Нүүр дэлгэцэд нэмэх','JUMP-ийг нүүр дэлгэцэд нэмээрэй','iPhone: Safari дээр Хуваалцах → Нүүр дэлгэцэд нэмэх → Нэмэх. Харагдахгүй бол Бусад хэсгийг шалгана уу.','Android: Chrome цэс (⋮) → Апп суулгах эсвэл Нүүр дэлгэцэд нэмэх.','Чат апп дотор нээсэн бол эхлээд Safari эсвэл Chrome-оор нээнэ үү.','Апп суулгах','Нүүр дэлгэцийн аппыг ашиглаж байна.','Холбоос хуулах','Хаах']};
+let promptEvent=null,stopRestore=()=>{};const button=document.getElementById('installApp'),dialog=document.getElementById('installHelp');
+function currentLang(){return typeof lang==='string'&&installCopy[lang]?lang:'ko';}
+function label(){const c=installCopy[currentLang()];if(button.textContent!==c[0])button.textContent=c[0];}
+new MutationObserver(label).observe(button,{childList:true,characterData:true,subtree:true});label();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;});
+addEventListener('appinstalled',()=>{promptEvent=null;if(dialog.open)showInstall();});
+function showInstall(){
+ const c=installCopy[currentLang()];const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ document.getElementById('installHelpTitle').textContent=c[1];document.getElementById('installHelpText').textContent=standalone?c[6]:c[2]+'\n\n'+c[3]+'\n\n'+c[4];
+ document.getElementById('installAddress').value=new URL('./',location.href).href;
+ document.getElementById('installCopyAddress').textContent=c[7];document.getElementById('installCopyStatus').textContent='';dialog.querySelector('form button').textContent=c[8];
+ let native=document.getElementById('nativeInstall');if(!native){native=document.createElement('button');native.type='button';native.id='nativeInstall';dialog.insertBefore(native,document.getElementById('installHelpText'));}
+ native.textContent=c[5];native.hidden=!promptEvent||!!standalone;native.onclick=async()=>{if(!promptEvent)return;const event=promptEvent;promptEvent=null;native.hidden=true;await event.prompt();await event.userChoice;};
+ const width=Math.min(innerWidth,document.documentElement.clientWidth);dialog.style.width=Math.min(420,width-28)+'px';dialog.style.maxWidth=dialog.style.width;dialog.style.maxHeight='calc(100dvh - 32px)';dialog.style.overflowY='auto';dialog.style.left='50%';dialog.style.top='50%';dialog.style.transform='translate(-50%,-50%)';if(!dialog.open)dialog.showModal();
+}
+// Capture prevents the legacy copy-link dialog from replacing the install guide.
+button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showInstall();},true);
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-safety-key="kart"]');if(!trigger)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ stopRestore();
+ const source={url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
+ const list=trigger.closest('.facility-list');if(list)source.strip=list.scrollLeft;
+ try{sessionStorage.setItem('jumpSafetyReturn',JSON.stringify(source));}catch{}
+ const url=new URL('safety/kart.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');location.assign(url);
+},true);
+function restore(){
+ let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}if(!saved||saved.url!==location.href)return;
+ try{const selected=localStorage.getItem('jumpLang');if(selected&&document.getElementById('lang').value!==selected){document.getElementById('lang').value=selected;document.getElementById('lang').dispatchEvent(new Event('change'));}}catch{}
+ let attempts=0,stopped=false,timer;stopRestore=()=>{stopped=true;clearTimeout(timer);try{sessionStorage.removeItem('jumpSafetyReturn');}catch{}};
+ const apply=()=>{if(stopped)return;const trigger=document.querySelector('[data-safety-key="kart"]');const list=trigger?.closest('.facility-list');if(list)list.scrollLeft=saved.strip;scrollTo({top:saved.y,behavior:'instant'});if(++attempts<16)timer=setTimeout(apply,125);else{trigger?.focus({preventScroll:true});stopRestore();}};apply();
+}
+for(const name of ['pointerdown','keydown','wheel','touchstart'])addEventListener(name,()=>stopRestore(),{capture:true,passive:true});
+addEventListener('pageshow',restore);
+})();
