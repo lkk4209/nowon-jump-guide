@@ -24,10 +24,11 @@ function showInstall(){
  native.textContent=c[5];native.hidden=!promptEvent||!!standalone;native.onclick=async()=>{if(!promptEvent)return;const event=promptEvent;promptEvent=null;native.hidden=true;await event.prompt();await event.userChoice;};
  const width=Math.min(innerWidth,document.documentElement.clientWidth);dialog.style.width=Math.min(420,width-28)+'px';dialog.style.maxWidth=dialog.style.width;dialog.style.maxHeight='calc(100dvh - 32px)';dialog.style.overflowY='auto';dialog.style.left='50%';dialog.style.top='50%';dialog.style.transform='translate(-50%,-50%)';if(!dialog.open)dialog.showModal();
 }
+const fullPageSafety=new Set(['kart','laser','net','arena','interactive','super','jump','valoClimb']);
 // Capture prevents the legacy copy-link dialog from replacing the install guide.
 button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showInstall();},true);
 document.addEventListener('click',e=>{
- const trigger=e.target.closest('[data-safety-key="kart"],[data-safety-key="laser"]');if(!trigger)return;
+ const trigger=e.target.closest('[data-safety-key]');if(!trigger||!fullPageSafety.has(trigger.dataset.safetyKey))return;
  e.preventDefault();e.stopImmediatePropagation();
  stopRestore();
  const source={key:trigger.dataset.safetyKey,url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
@@ -39,7 +40,7 @@ function restore(){
  let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}if(!saved||saved.url!==location.href)return;
  try{const selected=localStorage.getItem('jumpLang');if(selected&&document.getElementById('lang').value!==selected){document.getElementById('lang').value=selected;document.getElementById('lang').dispatchEvent(new Event('change'));}}catch{}
  let attempts=0,stopped=false,timer;stopRestore=()=>{stopped=true;clearTimeout(timer);try{sessionStorage.removeItem('jumpSafetyReturn');}catch{}};
- const apply=()=>{if(stopped)return;const trigger=document.querySelector('[data-safety-key="'+(saved.key==='laser'?'laser':'kart')+'"]');const list=trigger?.closest('.facility-list');if(list)list.scrollLeft=saved.strip;scrollTo({top:saved.y,behavior:'instant'});if(++attempts<16)timer=setTimeout(apply,125);else{trigger?.focus({preventScroll:true});stopRestore();}};apply();
+ const apply=()=>{if(stopped)return;const trigger=document.querySelector('[data-safety-key="'+(fullPageSafety.has(saved.key)?saved.key:'kart')+'"]');const list=trigger?.closest('.facility-list');if(list)list.scrollLeft=saved.strip;scrollTo({top:saved.y,behavior:'instant'});if(++attempts<16)timer=setTimeout(apply,125);else{trigger?.focus({preventScroll:true});stopRestore();}};apply();
 }
 for(const name of ['pointerdown','keydown','wheel','touchstart'])addEventListener(name,()=>stopRestore(),{capture:true,passive:true});
 addEventListener('pageshow',restore);
