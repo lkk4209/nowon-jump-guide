@@ -1,16 +1,17 @@
 
 const key=document.body.dataset.activity,params=new URLSearchParams(location.search);
 let language=params.get('lang');try{language=language||localStorage.getItem('jumpLang');}catch{}if(!activityUI[language])language='ko';
-const indices={net:[0,1,2,3],arena:[4,5,0,3],interactive:[4,0,6,7],super:[8,0,1,9],jump:[10,11,0,1],valoClimb:[12,13,14,15]};
-const focusIndex={net:0,arena:5,interactive:6,super:8,jump:11,valoClimb:13};
+const indices={sky:[0,1,2,3],net:[0,1,2,3],arena:[4,5,0,3],interactive:[4,0,6,7],super:[8,0,1,9],jump:[10,11,0,1],valoClimb:[12,13,14,15]};
+const focusIndex={sky:0,net:0,arena:5,interactive:6,super:8,jump:11,valoClimb:13};
 function closeEducation(){let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}const home=new URL('../',location.href);if(saved&&params.get('from')==='guide'&&history.length>1){try{const u=new URL(saved.url);if(u.origin===home.origin&&u.pathname===home.pathname){history.back();return;}}catch{}}location.assign(home);}
 function render(){
  const u=activityUI[language],s=safetyLabels[language],a=JSON.parse(JSON.stringify(activities[key]));
  a.photo=facilityPhotos[key];
  if(language!=='ko'){a.name=facilityNames[language][key];a.title=a.name+'<br><span>'+u[0]+'</span>';a.intro=s.intro;a.focus=ruleTranslations[language][focusIndex[key]];a.rules=indices[key].map((idx,i)=>[u[0]+' '+(i+1),ruleTranslations[language][idx],a.rules[i][2]]);}
+ if(key==='sky'){a.intro=skyHarness[language];a.focus=skyRules[language][0];a.rules=skyRules[language].map((text,i)=>[language==='ko'?activities.sky.rules[i][0]:u[0]+' '+(i+1),text,activities.sky.rules[i][2]]);}
  document.documentElement.lang=language;document.title=a.name+' · JUMP';
  const brand='<div class="brand"><img src="logo.png" alt="JUMP"><span>JUMP</span></div>';
- const languageMenu='<select id="language" aria-label="Language">'+Object.entries({ko:'한국어',en:'English',ja:'日本語',zh:'简体中文','zh-Hant':'繁體中文',vi:'Tiếng Việt',th:'ไทย',id:'Bahasa Indonesia',mn:'Монгол'}).map(([code,label])=>'<option value="'+code+'" '+(code===language?'selected':'')+'>'+label+'</option>').join('')+'</select>';
+ const languageMenu='<select id="language" aria-label="Language">'+Object.entries({ko:'한국어',en:'English',ja:'日本語',zh:'简体中文','zh-Hant':'繁體中文',vi:'Tiếng Việt',th:'ไทย',id:'Bahasa Indonesia',mn:'Монгол',es:'Español',pt:'Português'}).map(([code,label])=>'<option value="'+code+'" '+(code===language?'selected':'')+'>'+label+'</option>').join('')+'</select>';
  const footer='<footer>NOWON JUMP · <a href="tel:029792008">02-979-2008</a><br>'+u[10]+'</footer>';
 
 
@@ -19,6 +20,11 @@ function render(){
  document.querySelector('#done').onclick=()=>document.querySelector('#status').textContent='확인 완료! ${u[10]}. (시안)';
  document.querySelectorAll('.nav a').forEach(link=>link.onclick=e=>{e.preventDefault();document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});});
  
+if(key==='sky'){
+ const c=skyCourse[language],section=document.createElement('section');section.id='course';section.innerHTML=`<h2><small>02 / WEEKEND GUIDE</small>${c[0]}</h2><p class="section-note">${c[1]}</p><div class="sky-tier"><button type="button" data-tier="under" aria-pressed="true">${c[2]}</button><button type="button" data-tier="over" aria-pressed="false">${c[3]}</button></div><div class="sky-floors" aria-live="polite"></div><p class="sky-zip">${c[4]}</p><p class="sky-note">${c[5]}</p>`;document.querySelector('#rules').after(section);
+ const paint=tier=>{section.querySelector('.sky-floors').innerHTML=[1,2,3].map(n=>`<span class="${tier==='over'||n===1?'selected':''}">${n}F</span>`).join('');section.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tier===tier));};section.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>paint(b.dataset.tier));paint('under');
+}
+
  document.getElementById('closePreview').onclick=closeEducation;
  document.querySelectorAll('.switcher a').forEach(link=>link.onclick=e=>{e.preventDefault();const url=new URL(link.href);if(params.get('from')==='guide')url.searchParams.set('from','guide');location.replace(url);});
  document.getElementById('language').onchange=e=>{language=e.target.value;try{localStorage.setItem('jumpLang',language);}catch{}const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(history.state,'',url);render();};
