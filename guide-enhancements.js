@@ -35,7 +35,7 @@ document.addEventListener('click',e=>{
  const source={key:trigger.dataset.safetyKey,url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
  const list=trigger.closest('.facility-list');if(list)source.strip=list.scrollLeft;
  try{sessionStorage.setItem('jumpSafetyReturn',JSON.stringify(source));}catch{}
- const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');url.searchParams.set('v','20261209-5');location.assign(url);
+ const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');url.searchParams.set('v','20261209-8');location.assign(url);
 },true);
 function restore(){
  let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}if(!saved||saved.url!==location.href)return;
