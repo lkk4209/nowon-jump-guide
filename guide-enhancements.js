@@ -25,7 +25,7 @@ function showInstall(){
  native.textContent=c[5];native.hidden=!promptEvent||!!standalone;native.onclick=async()=>{if(!promptEvent)return;const event=promptEvent;promptEvent=null;native.hidden=true;await event.prompt();await event.userChoice;};
  const width=Math.min(innerWidth,document.documentElement.clientWidth);dialog.style.width=Math.min(420,width-28)+'px';dialog.style.maxWidth=dialog.style.width;dialog.style.maxHeight='calc(100dvh - 32px)';dialog.style.overflowY='auto';dialog.style.left='50%';dialog.style.top='50%';dialog.style.transform='translate(-50%,-50%)';if(!dialog.open)dialog.showModal();
 }
-const fullPageSafety=new Set(['sky','kart','laser','net','arena','interactive','super','jump','valoClimb']);
+const fullPageSafety=new Set(['sky','kart','laser','net','arena','interactive','super','jump','valoClimb','glider','climb']);
 // Capture prevents the legacy copy-link dialog from replacing the install guide.
 button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showInstall();},true);
 document.addEventListener('click',e=>{
@@ -35,7 +35,7 @@ document.addEventListener('click',e=>{
  const source={key:trigger.dataset.safetyKey,url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
  const list=trigger.closest('.facility-list');if(list)source.strip=list.scrollLeft;
  try{sessionStorage.setItem('jumpSafetyReturn',JSON.stringify(source));}catch{}
- const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');url.searchParams.set('v','20261209-8');location.assign(url);
+ const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');url.searchParams.set('v','20261209-10');location.assign(url);
 },true);
 function restore(){
  let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}if(!saved||saved.url!==location.href)return;
