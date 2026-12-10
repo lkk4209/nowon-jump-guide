@@ -46,3 +46,33 @@ function restore(){
 for(const name of ['pointerdown','keydown','wheel','touchstart'])addEventListener(name,()=>stopRestore(),{capture:true,passive:true});
 addEventListener('pageshow',restore);
 })();
+
+// Published consent forms for all 13 visitor languages.
+(()=>{
+Object.assign(consentLinks,{
+  "zh-Hant": "https://docs.google.com/forms/d/e/1FAIpQLSeI7Ju6PKoH6zgTe03ctMB-tHxTe-BAK0kFou5NAvT8tjTwHA/viewform",
+  "th": "https://docs.google.com/forms/d/e/1FAIpQLSelfI1LLfLJzHmk-yuC2Y3ETqLR7Qbikrs9SxjzvPzEPK04NA/viewform",
+  "id": "https://docs.google.com/forms/d/e/1FAIpQLSfo2GNW82skaKTwASUW59oyavZl8TAJkfTEZTRnjDGXy4E00Q/viewform",
+  "mn": "https://docs.google.com/forms/d/e/1FAIpQLScjHlv_kuMRW2beJXdp9kge-BVTpKFlu2R6C_srBjCsPZL0sg/viewform",
+  "es": "https://docs.google.com/forms/d/e/1FAIpQLSckUG7tIFNVOj25JZ6xMP3BPSggYqqaqOtM31Nv9wIFevn1lA/viewform",
+  "pt": "https://docs.google.com/forms/d/e/1FAIpQLSeyGqcik4_RCzkMN95MWLB2ntpdKwIHxXlkjvm_MegdbF9cRQ/viewform",
+  "it": "https://docs.google.com/forms/d/e/1FAIpQLSe1ulnzPNAlJ_tCBjNO38nY3fHPpCLxgbjptumPNpdg_yKPMg/viewform",
+  "fr": "https://docs.google.com/forms/d/e/1FAIpQLScHFCRTmNvySA8RWoae4k-_XhmcXmOHP2vph79VQUGuId_Avw/viewform"
+});
+Object.assign(formNames,{
+  "ko": "한국어",
+  "en": "English",
+  "ja": "日本語",
+  "zh": "简体中文",
+  "zh-Hant": "繁體中文",
+  "vi": "Tiếng Việt",
+  "th": "ไทย",
+  "id": "Bahasa Indonesia",
+  "mn": "Монгол",
+  "es": "Español",
+  "pt": "Português",
+  "it": "Italiano",
+  "fr": "Français"
+});
+updateGuideUI();
+})();
