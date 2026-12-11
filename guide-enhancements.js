@@ -76,3 +76,17 @@ Object.assign(formNames,{
 });
 updateGuideUI();
 })();
+
+// Keep the activity safety guides within reach above emergency help.
+(()=>{
+const labels={ko:'안전교육',en:'Safety training',ja:'安全教育',zh:'安全教育','zh-Hant':'安全教育',vi:'Hướng dẫn an toàn',th:'คำแนะนำความปลอดภัย',id:'Panduan keselamatan',mn:'Аюулгүй ажиллагаа',es:'Guía de seguridad',pt:'Guia de segurança',it:'Guida alla sicurezza',fr:'Consignes de sécurité'};
+const style=document.createElement('style');
+style.textContent='.jump-safety-launch{position:fixed;right:16px;bottom:70px;z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:calc(100vw - 32px);padding:10px 16px;border:2px solid #d6106b;border-radius:30px;background:#d6106b;color:#fff;box-shadow:0 3px 15px #0002;font:700 13px system-ui;text-decoration:none;text-align:center;cursor:pointer}.jump-safety-launch svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.jump-safety-launch:focus-visible{outline:3px solid #307fe2;outline-offset:3px}#facilities{scroll-margin-top:82px}';
+document.head.append(style);
+const link=document.createElement('a');link.className='jump-safety-launch';link.href='#facilities';
+link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span></span>';
+function label(){link.querySelector('span').textContent=labels[document.documentElement.lang]||labels.en;}
+new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
+link.addEventListener('click',event=>{const section=document.getElementById('facilities');if(!section)return;event.preventDefault();section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const heading=section.querySelector('h2');if(heading){if(!heading.hasAttribute('tabindex'))heading.tabIndex=-1;heading.focus({preventScroll:true});}});
+document.body.append(link);
+})();
