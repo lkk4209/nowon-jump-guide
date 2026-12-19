@@ -47,9 +47,11 @@ for(const name of ['pointerdown','keydown','wheel','touchstart'])addEventListene
 addEventListener('pageshow',restore);
 })();
 
-// Published consent forms for all 13 visitor languages.
+// Published consent forms for all 15 visitor languages.
 (()=>{
 Object.assign(consentLinks,{
+  "ar": "https://docs.google.com/forms/d/e/1FAIpQLSfJA_XfculiHXkXEIo987JCIHcqcAZu88PiepSuLncgnKF5Vg/viewform?hl=ar",
+  "ru": "https://docs.google.com/forms/d/e/1FAIpQLScv-GYGIs7kSM-Mfpjv2C3iugsA6aKqfcTj0T1zJtx8mbtXWg/viewform?hl=ru",
   "zh-Hant": "https://docs.google.com/forms/d/e/1FAIpQLSeI7Ju6PKoH6zgTe03ctMB-tHxTe-BAK0kFou5NAvT8tjTwHA/viewform",
   "th": "https://docs.google.com/forms/d/e/1FAIpQLSelfI1LLfLJzHmk-yuC2Y3ETqLR7Qbikrs9SxjzvPzEPK04NA/viewform",
   "id": "https://docs.google.com/forms/d/e/1FAIpQLSfo2GNW82skaKTwASUW59oyavZl8TAJkfTEZTRnjDGXy4E00Q/viewform",
@@ -60,6 +62,8 @@ Object.assign(consentLinks,{
   "fr": "https://docs.google.com/forms/d/e/1FAIpQLScHFCRTmNvySA8RWoae4k-_XhmcXmOHP2vph79VQUGuId_Avw/viewform"
 });
 Object.assign(formNames,{
+  "ar": "العربية",
+  "ru": "Русский",
   "ko": "한국어",
   "en": "English",
   "ja": "日本語",
