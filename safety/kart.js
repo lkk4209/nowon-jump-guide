@@ -1,4 +1,5 @@
 (()=>{'use strict';
+for(const [code,d] of Object.entries(window.jumpNewLocales))kartCopy[code]=d.kart;
 const params=new URLSearchParams(location.search);
 let language=params.get('lang');try{language=language||localStorage.getItem('jumpLang');}catch{}
 if(!kartCopy[language])language='ko';
