@@ -35,7 +35,7 @@ document.addEventListener('click',e=>{
  const source={key:trigger.dataset.safetyKey,url:location.href,y:scrollY,strip:document.getElementById('activity')?.scrollLeft||0};
  const list=trigger.closest('.facility-list');if(list)source.strip=list.scrollLeft;
  try{sessionStorage.setItem('jumpSafetyReturn',JSON.stringify(source));}catch{}
- const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');url.searchParams.set('v','20261219-01');location.assign(url);
+ const url=new URL('safety/'+trigger.dataset.safetyKey+'.html',location.href);url.searchParams.set('lang',currentLang());url.searchParams.set('from','guide');url.searchParams.set('v','20261226-01');location.assign(url);
 },true);
 function restore(){
  let saved;try{saved=JSON.parse(sessionStorage.getItem('jumpSafetyReturn')||'null');}catch{}if(!saved||saved.url!==location.href)return;
@@ -47,9 +47,10 @@ for(const name of ['pointerdown','keydown','wheel','touchstart'])addEventListene
 addEventListener('pageshow',restore);
 })();
 
-// Published consent forms for all 15 visitor languages.
+// Published consent forms for all 16 visitor languages.
 (()=>{
 Object.assign(consentLinks,{
+  "fil": "https://docs.google.com/forms/d/e/1FAIpQLSfFiAlMEHUsa1Pw8sdSgWgTY0BBqvTjOU75PXTR4julBgFWnQ/viewform",
   "ar": "https://docs.google.com/forms/d/e/1FAIpQLSfJA_XfculiHXkXEIo987JCIHcqcAZu88PiepSuLncgnKF5Vg/viewform?hl=ar",
   "ru": "https://docs.google.com/forms/d/e/1FAIpQLScv-GYGIs7kSM-Mfpjv2C3iugsA6aKqfcTj0T1zJtx8mbtXWg/viewform?hl=ru",
   "zh-Hant": "https://docs.google.com/forms/d/e/1FAIpQLSeI7Ju6PKoH6zgTe03ctMB-tHxTe-BAK0kFou5NAvT8tjTwHA/viewform",
@@ -63,6 +64,7 @@ Object.assign(consentLinks,{
 });
 Object.assign(formNames,{
   "ar": "العربية",
+  "fil": "Filipino",
   "ru": "Русский",
   "ko": "한국어",
   "en": "English",
@@ -83,7 +85,7 @@ updateGuideUI();
 
 // Keep the activity safety guides within reach above emergency help.
 (()=>{
-const labels={ko:'안전교육',en:'Safety training',ja:'安全教育',zh:'安全教育','zh-Hant':'安全教育',vi:'Hướng dẫn an toàn',th:'คำแนะนำความปลอดภัย',id:'Panduan keselamatan',mn:'Аюулгүй ажиллагаа',es:'Guía de seguridad',pt:'Guia de segurança',it:'Guida alla sicurezza',fr:'Consignes de sécurité',ar:'تعليمات السلامة',ru:'Правила безопасности'};
+const labels={ko:'안전교육',en:'Safety training',ja:'安全教育',zh:'安全教育','zh-Hant':'安全教育',vi:'Hướng dẫn an toàn',th:'คำแนะนำความปลอดภัย',id:'Panduan keselamatan',mn:'Аюулгүй ажиллагаа',es:'Guía de seguridad',pt:'Guia de segurança',it:'Guida alla sicurezza',fr:'Consignes de sécurité',ar:'تعليمات السلامة',ru:'Правила безопасности',fil:'Gabay sa kaligtasan'};
 const style=document.createElement('style');
 style.textContent='.jump-safety-launch{position:fixed;right:16px;bottom:70px;z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:calc(100vw - 32px);padding:10px 16px;border:2px solid #d6106b;border-radius:30px;background:#d6106b;color:#fff;box-shadow:0 3px 15px #0002;font:700 13px system-ui;text-decoration:none;text-align:center;cursor:pointer}.jump-safety-launch svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.jump-safety-launch:focus-visible{outline:3px solid #307fe2;outline-offset:3px}#facilities{scroll-margin-top:82px}';
 document.head.append(style);

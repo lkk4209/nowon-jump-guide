@@ -14,7 +14,7 @@ function render(){
  if(key==='sky'){a.intro=skyHarness[language];a.focus=skyRules[language][0];a.rules=skyRules[language].map((text,i)=>[language==='ko'?activities.sky.rules[i][0]:u[0]+' '+(i+1),text,activities.sky.rules[i][2]]);}
  document.documentElement.lang=language;document.title=a.name+' · JUMP';
  const brand='<div class="brand"><img src="logo.png" alt="JUMP"><span>JUMP</span></div>';
- const languageMenu='<select id="language" aria-label="Language">'+Object.entries({ko:'한국어',en:'English',ja:'日本語',zh:'简体中文','zh-Hant':'繁體中文',vi:'Tiếng Việt',th:'ไทย',id:'Bahasa Indonesia',mn:'Монгол',es:'Español',pt:'Português',it:'Italiano',fr:'Français',ar:'العربية',ru:'Русский'}).map(([code,label])=>'<option value="'+code+'" '+(code===language?'selected':'')+'>'+label+'</option>').join('')+'</select>';
+ const languageMenu='<select id="language" aria-label="Language">'+Object.entries({ko:'한국어',en:'English',ja:'日本語',zh:'简体中文','zh-Hant':'繁體中文',vi:'Tiếng Việt',th:'ไทย',id:'Bahasa Indonesia',mn:'Монгол',es:'Español',pt:'Português',it:'Italiano',fr:'Français',ar:'العربية',ru:'Русский',fil:'Filipino'}).map(([code,label])=>'<option value="'+code+'" '+(code===language?'selected':'')+'>'+label+'</option>').join('')+'</select>';
  const footer='<footer>NOWON JUMP · <a href="tel:029792008">02-979-2008</a><br>'+u[10]+'</footer>';
 
 

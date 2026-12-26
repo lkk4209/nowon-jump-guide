@@ -35,17 +35,17 @@ Object.assign(extraInstall,{"it": ["Aggiungi alla Home", "Aggiungi JUMP alla sch
 for(const [code,d] of Object.entries(window.jumpNewLocales)){
  Object.assign(extraMain,{[code]:d.main});Object.assign(extraGuide,{[code]:d.guide});Object.assign(extraNames,{[code]:d.names});Object.assign(extraDescriptions,{[code]:d.descriptions});Object.assign(extraTicket,{[code]:d.ticket});Object.assign(extraSafety,{[code]:d.safety});Object.assign(extraInstall,{[code]:d.install});
 }
-for(const code of ['es','pt','it','fr','ar','ru']){
+for(const code of ['es','pt','it','fr','ar','ru','fil']){
  if(!keys.includes(code))keys.push(code);const index=keys.indexOf(code);
  t[code]=extraMain[code];safetyCopy[code]=extraSafety[code];guideCopy[code]=extraGuide[code];
- ticketText[code]=extraTicket[code];facilityMapCopy[code]=extraMain[code];jumpUiCopy[code]=extraMain[code];consentCopy[code]=extraMain[code];safetyCardLabels[code]=({es:'Seguridad',pt:'Segurança',it:'Sicurezza',fr:'Sécurité',ar:'السلامة',ru:'Безопасность'})[code];
+ ticketText[code]=extraTicket[code];facilityMapCopy[code]=extraMain[code];jumpUiCopy[code]=extraMain[code];consentCopy[code]=extraMain[code];safetyCardLabels[code]=({es:'Seguridad',pt:'Segurança',it:'Sicurezza',fr:'Sécurité',ar:'السلامة',ru:'Безопасность',fil:'Kaligtasan'})[code];
  saveLinkCopy[code]=Object.fromEntries(['installLabel','installTitle','saveMessage','saveDetails','saveCopy','saveSuccess','saveFallback','installClose'].map(k=>[k,extraMain[code][k]]));
  for(const [key,value] of Object.entries(extraNames[code]))if(names[key])names[key][index]=value;
  for(const [key,value] of Object.entries(extraDescriptions[code]))if(activityDescriptions[key])activityDescriptions[key][index]=value;
- const label=({es:'Español',pt:'Português',it:'Italiano',fr:'Français',ar:'العربية',ru:'Русский'})[code],select=document.getElementById('lang');
+ const label=({es:'Español',pt:'Português',it:'Italiano',fr:'Français',ar:'العربية',ru:'Русский',fil:'Filipino'})[code],select=document.getElementById('lang');
  if(!select.querySelector('option[value="'+code+'"]')){const option=document.createElement('option');option.value=code;option.textContent=label;select.append(option);}
  if(!document.querySelector('[data-lang="'+code+'"]')){const button=document.createElement('button');button.type='button';button.dataset.lang=code;button.textContent=label;document.getElementById('languageDropdown').insertBefore(button,document.getElementById('closeLanguageMenu'));}
 }
 window.jumpExtraInstall=extraInstall;
-const requested=localStorage.getItem('jumpLang');if(['es','pt','it','fr','ar','ru'].includes(requested)){lang=requested;document.getElementById('lang').value=lang;}
+const requested=localStorage.getItem('jumpLang');if(['es','pt','it','fr','ar','ru','fil'].includes(requested)){lang=requested;document.getElementById('lang').value=lang;}
 render();updateGuideUI();
